@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego Preguntados</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #f5f5f5;
+    }
+    #pregunta, #timer, #respuestas {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Juego de Preguntados</h1>
+  <button onclick="iniciarJuego()">Iniciar</button>
+
+  <div id="pregunta"></div>
+  <div id="timer"></div>
+  <div id="respuestas"></div>
+
+  <script>
+    let preguntas = [
+      {pregunta: "Capital de Argentina?", opciones: ["Buenos Aires","Córdoba","Rosario","Mendoza"], correcta: "Buenos Aires"},
+      {pregunta: "2 + 2 = ?", opciones: ["3","4","5","6"], correcta: "4"},
+      {pregunta: "Color de la bandera de Francia?", opciones: ["Rojo, Blanco, Azul","Azul, Blanco, Rojo","Negro, Blanco, Rojo","Verde, Blanco, Rojo"], correcta: "Azul, Blanco, Rojo"},
+      {pregunta: "Planeta más cercano al Sol?", opciones: ["Venus","Marte","Mercurio","Júpiter"], correcta: "Mercurio"},
+      {pregunta: "Lenguaje de programación web?", opciones: ["Python","C++","JavaScript","Java"], correcta: "JavaScript"},
+      {pregunta: "Animal más rápido del mundo?", opciones: ["León","Guepardo","Tigre","Caballo"], correcta: "Guepardo"}
+    ];
+
+    let preguntaActual = 0;
+    let tiempo = 20;
+    let intervalo;
+
+    function iniciarJuego() {
+      preguntaActual = 0;
+      mostrarPregunta();
+    }
+
+    function mostrarPregunta() {
+      if(preguntaActual >= preguntas.length){
+        document.getElementById("pregunta").innerHTML = "🎉 Juego terminado!";
+        document.getElementById("respuestas").innerHTML = "";
+        document.getElementById("timer").innerHTML = "";
+        return;
+      }
+
+      let p = preguntas[preguntaActual];
+      document.getElementById("pregunta").innerHTML = "Pregunta: " + p.pregunta;
+
+      let botones = "";
+      p.opciones.forEach(opcion => {
+        botones += `<button onclick="verificarRespuesta('${opcion}')">${opcion}</button>`;
+      });
+      document.getElementById("respuestas").innerHTML = botones;
+
+      tiempo = 20;
+      document.getElementById("timer").innerHTML = "Tiempo restante: " + tiempo + "s";
+      clearInterval(intervalo);
+      intervalo = setInterval(contarTiempo, 1000);
+    }
+
+    function contarTiempo() {
+      tiempo--;
+      document.getElementById("timer").innerHTML = "Tiempo restante: " + tiempo + "s";
+      if(tiempo <= 0){
+        clearInterval(intervalo);
+        document.getElementById("timer").innerHTML = "⏰ ¡Tiempo agotado!";
+        document.getElementById("respuestas").innerHTML = "";
+        setTimeout(()=>{preguntaActual++; mostrarPregunta();}, 2000);
+      }
+    }
+
+    function verificarRespuesta(respuesta) {
+      clearInterval(intervalo);
+      let correcta = preguntas[preguntaActual].correcta;
+      if(respuesta === correcta){
+        document.getElementById("timer").innerHTML = "✅ Correcto!";
+      } else {
+        document.getElementById("timer").innerHTML = `❌ Incorrecto. La respuesta es ${correcta}.`;
+      }
+      document.getElementById("respuestas").innerHTML = "";
+      setTimeout(()=>{preguntaActual++; mostrarPregunta();}, 2000);
+    }
+  </script>
+
+</body>
+</html>
